@@ -37,6 +37,7 @@ ingress:
           service:
             identifier: main
             port: http
+          pathType: "Prefix"
   tls:
     - hosts:
         - *host
