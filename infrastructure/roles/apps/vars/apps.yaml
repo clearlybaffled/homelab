@@ -707,3 +707,9 @@ navidrome:
   namespace: media
   charts:
     - chart: app-template
+
+zigbee2mqtt:
+  namespace: home
+  charts:
+    - chart: zigbee2mqtt/zigbee2mqtt
+      version: 2.14.4

@@ -27,6 +27,7 @@ helm_repositories:
   intel: https://intel.github.io/helm-charts/
   blakeblackshear: https://blakeblackshear.github.io/blakeshome-charts/
   wger: https://wger-project.github.io/helm-charts
+  zigbee2mqtt: https://charts.zigbee2mqtt.io
 
 
 # Registry deployment
@@ -57,6 +58,11 @@ cert_manager_namespace: cert-manager
 #          - ""
 # cert_manager_nodeselector:
 #   kubernetes.io/os: "linux"
+
+# Gateway API CRDs
+gateway_api_enabled: false
+gateway_api_channel: "standard"
+gateway_api_version: "v1.6.1"
 
 # ArgoCD GitOps
 argocd_enabled: true

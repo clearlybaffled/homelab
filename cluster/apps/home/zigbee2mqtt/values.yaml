@@ -1,0 +1,43 @@
+statefulset:
+  volumeMounts:
+    - mountPath: /dev/ttyACM0
+      name: usb
+  volumes:
+    - hostPath:
+        path: /dev/serial/by-id/usb-1a86_USB_Serial-if00-port0
+        type: CharDevice
+      name: usb
+  env:
+    - name: Z2M_WATCHDOG
+      value: "default"
+  secrets:
+    name:
+
+zigbee2mqtt:
+  permit_join: true
+  mqtt:
+    server: "mqtt://mosquitto.home.svc"
+  serial:
+    port: "/dev/ttyACM0"
+    adapter: "zstack"
+
+ingress:
+  enabled: true
+  ingressClassName: nginx
+  annotations:
+    gethomepage.dev/enabled: "true"
+    gethomepage.dev/description: "Zigbee2MQTT"
+    gethomepage.dev/icon: zigbee2mqtt.svg
+    gethomepage.dev/group: "Apps & Services"
+    gethomepage.dev/name: "Zigbee2Mqtt"
+  hosts:
+    - host: &host zigbee2mqtt.hermleigh.cc
+      paths:
+        - path: /
+          service:
+            identifier: main
+            port: http
+  tls:
+    - hosts:
+        - *host
+      secretName: external-wildcard-certificate

@@ -9,7 +9,7 @@ controllers:
       init-config:
         image: &image
           repository: public.ecr.aws/docker/library/eclipse-mosquitto
-          tag: 2.0.18
+          tag: 2.1.4-alpine
           pullPolicy: IfNotPresent
         command: ["/bin/sh", "-c"]
         args:
