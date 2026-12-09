@@ -112,3 +112,11 @@ persistence:
     type: emptyDir
   run:
     type: emptyDir
+  usb:
+    type: hostPath
+    hostPath: /dev/serial/by-id/usb-1a86_USB_Serial-if00-port0
+    hostPathType: CharDevice
+    advancedMounts:
+      main:
+        home-assistant:
+          - path: /dev/zigbee
