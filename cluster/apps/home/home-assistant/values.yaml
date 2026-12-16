@@ -8,7 +8,6 @@ controllers:
           tag: 2026.12.2
         env:
           TZ: America/New_York
-          HASS_HTTP_TRUSTED_PROXY_1: 10.0.0.0/8
         probes: &probes
           liveness:
             enabled: false
@@ -24,7 +23,7 @@ controllers:
             memory: 1254M
         securityContext:
           allowPrivilegeEscalation: false
-          readOnlyRootFilesystem: true
+          readOnlyRootFilesystem: false
           capabilities: { drop: ["ALL"] }
       code:
         image:
