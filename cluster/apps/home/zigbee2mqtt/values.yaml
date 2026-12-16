@@ -2,6 +2,13 @@ statefulset:
   env:
     - name: Z2M_WATCHDOG
       value: "default"
+  storage:
+    enabled: true
+    storageClassName: "local-storage"
+    existingVolume: "z2m-config"
+
+service:
+  type: ClusterIP
 
 zigbee2mqtt:
   permit_join: true

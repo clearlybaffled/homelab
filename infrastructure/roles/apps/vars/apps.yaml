@@ -713,3 +713,5 @@ zigbee2mqtt:
   charts:
     - chart: zigbee2mqtt/zigbee2mqtt
       version: 2.14.4
+  localStorage:
+    - name: z2m-config
